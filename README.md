@@ -44,7 +44,7 @@ Every row keeps the untouched upstream object in `raw` for reference. Queries an
 
 ## Docs and types
 
-- **Swagger UI:** `GET /api/docs`
+- **Swagger UI:** `GET /api/docs` (`/` redirects there)
 - **OpenAPI 3.1 document:** `GET /api/openapi.json` (readable from any origin), also committed as [`openapi.json`](openapi.json)
 
 Everything comes from `lib/schemas.ts`: the handlers validate requests with those schemas, the TypeScript types are inferred from them, and `lib/openapi.ts` generates the document. A contract test checks every endpoint's real response against its documented schema, and another fails if the committed `openapi.json` is stale. Run `npm run openapi` after changing a schema.

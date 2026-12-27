@@ -12,6 +12,13 @@
       "includeFiles": "migrations/**"
     }
   },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/api/docs",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/openapi.json",
