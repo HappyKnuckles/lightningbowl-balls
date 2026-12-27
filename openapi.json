@@ -1086,6 +1086,57 @@
         }
       }
     },
+    "/coverstock-types": {
+      "get": {
+        "operationId": "listCoverstockTypes",
+        "summary": "Coverstock types",
+        "security": [],
+        "tags": [
+          "Catalog"
+        ],
+        "description": "The coverstock types of the balls in the catalog, sorted by name: the values `coverstockType` on `GET /balls` finds something for.",
+        "responses": {
+          "200": {
+            "description": "Coverstock types.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Hybrid Reactive",
+                    "Pearl Reactive",
+                    "Solid Reactive"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded (100 requests per minute per IP).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "operationId": "getHealth",

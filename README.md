@@ -131,6 +131,10 @@ Sorted by name (cores and coverstocks by brand, then name). Optional parameters:
 - `sort`: `brand_name` for brands; `core_name` / `coverstock_name` and `brand` for the others
 - `page` / `size`: a plain array is returned unless one of these is given
 
+### `GET /api/coverstock-types`
+
+The coverstock types of the balls in the catalog as an array of strings, sorted by name. Read from the balls, so a type that is new upstream shows up after the next sync.
+
 ### `GET /api/health`
 
 Catalog counts (including copied and pending ball images) and the latest sync run. **Needs `Authorization: Bearer <ADMIN_SECRET>`**, since sync errors name the upstream endpoints. Not cached.

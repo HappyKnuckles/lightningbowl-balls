@@ -156,6 +156,19 @@ export function buildOpenApi(): JsonSchema {
       '/brands': get('listBrands', 'Brands', catalogOperation('Catalog', BrandQuery, Brand, BrandPage)),
       '/cores': get('listCores', 'Cores', catalogOperation('Catalog', CoreQuery, Core, CorePage)),
       '/coverstocks': get('listCoverstocks', 'Coverstocks', catalogOperation('Catalog', CoverstockQuery, Coverstock, CoverstockPage)),
+      '/coverstock-types': get('listCoverstockTypes', 'Coverstock types', {
+        tags: ['Catalog'],
+        description:
+          'The coverstock types of the balls in the catalog, sorted by name: the values `coverstockType` on `GET /balls` finds something for.',
+        responses: {
+          '200': json(
+            { type: 'array', items: { type: 'string' }, example: ['Hybrid Reactive', 'Pearl Reactive', 'Solid Reactive'] },
+            'Coverstock types.',
+          ),
+          '429': errors['429'],
+          '500': errors['500'],
+        },
+      }),
       '/health': get('getHealth', 'Catalog size and last sync', {
         tags: ['Operations'],
         description: 'Needs `ADMIN_SECRET`.',

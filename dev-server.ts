@@ -9,6 +9,7 @@ import exportBalls from './api/balls/export.js';
 import balls from './api/balls/index.js';
 import brands from './api/brands.js';
 import cores from './api/cores.js';
+import coverstockTypes from './api/coverstock-types.js';
 import coverstocks from './api/coverstocks.js';
 import sync from './api/cron/sync.js';
 import docs from './api/docs.js';
@@ -29,6 +30,7 @@ const routes: [RegExp, Handler][] = [
   [/^\/api\/brands$/, brands],
   [/^\/api\/cores$/, cores],
   [/^\/api\/coverstocks$/, coverstocks],
+  [/^\/api\/coverstock-types$/, coverstockTypes],
   [/^\/api\/health$/, health],
   [/^\/api\/cron\/sync$/, sync],
   [/^\/api\/openapi(\.json)?$/, openapi],

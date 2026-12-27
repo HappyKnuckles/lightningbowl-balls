@@ -10,6 +10,7 @@ import exportHandler from '../api/balls/export.js';
 import ballsHandler from '../api/balls/index.js';
 import brandsHandler from '../api/brands.js';
 import coresHandler from '../api/cores.js';
+import coverstockTypesHandler from '../api/coverstock-types.js';
 import coverstocksHandler from '../api/coverstocks.js';
 import cronHandler from '../api/cron/sync.js';
 import docsHandler from '../api/docs.js';
@@ -66,6 +67,7 @@ test('catalog endpoints match their schemas, as arrays and as pages', async () =
   await expectShape(coresHandler, { page: '0' }, CorePage);
   await expectShape(coverstocksHandler, {}, z.array(Coverstock));
   await expectShape(coverstocksHandler, { size: '1' }, CoverstockPage);
+  await expectShape(coverstockTypesHandler, {}, z.array(z.string()));
 });
 
 test('health, errors and the sync match their schemas', async () => {
