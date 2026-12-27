@@ -80,3 +80,13 @@ export async function findCatalog(table: CatalogTable, raw: RawQuery) {
     countRows[0]?.total ?? 0,
   );
 }
+
+/** The coverstock types of the active balls, read from the balls so a type new upstream shows up after the next sync. */
+export async function findCoverstockTypes(): Promise<string[]> {
+  const { rows } = await query<{ coverstock_type: string }>(
+    `SELECT coverstock_type FROM balls
+     WHERE removed_at IS NULL AND coverstock_type IS NOT NULL
+     GROUP BY coverstock_type ORDER BY lower(coverstock_type), coverstock_type`,
+  );
+  return rows.map((r) => r.coverstock_type);
+}

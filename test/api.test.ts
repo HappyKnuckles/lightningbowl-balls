@@ -6,8 +6,10 @@ import exportHandler from '../api/balls/export.js';
 import ballsHandler from '../api/balls/index.js';
 import brandsHandler from '../api/brands.js';
 import coresHandler from '../api/cores.js';
+import coverstockTypesHandler from '../api/coverstock-types.js';
 import cronHandler from '../api/cron/sync.js';
 import healthHandler from '../api/health.js';
+import { query } from '../lib/db.js';
 import { runSync, type SyncOptions } from '../lib/sync.js';
 import { BALLS_15, fakeUpstream, upstreamBall } from './helpers/fixtures.js';
 import { startDatabase } from './helpers/db.js';
@@ -230,4 +232,19 @@ test('GET /api/balls/export returns the whole catalog newest first', async () =>
 test('filters by exact ball name, case-insensitively and repeatable', async () => {
   assert.deepEqual(ids(await call(ballsHandler, { name: ['phaze ii', 'Jackal Ghost'], sort: 'weight,desc' })).sort(), ['1-14', '1-15', '4-15']);
   assert.deepEqual(ids(await call(ballsHandler, { name: 'phaze' })), [], 'exact, not fuzzy');
+});
+
+test('coverstock types come from the active balls, including ones new upstream', async () => {
+  const types = async () => (await call(coverstockTypesHandler)).body;
+  assert.deepEqual(await types(), ['Hybrid Reactive', 'Pearl Reactive', 'Solid Reactive']);
+
+  const added = [
+    upstreamBall({ ball_id: '90', core_weight: '16', coverstock_type: 'Brand New Type' }),
+    upstreamBall({ ball_id: '91', core_weight: '16', coverstock_type: '' }),
+  ];
+  await runSync({ weights: [16], fetchFn: fakeUpstream({ 16: added }).fetchFn, log: () => {} });
+  assert.deepEqual(await types(), ['Brand New Type', 'Hybrid Reactive', 'Pearl Reactive', 'Solid Reactive']);
+
+  await query(`UPDATE balls SET removed_at = now() WHERE ball_id IN ('90', '91')`);
+  assert.deepEqual(await types(), ['Hybrid Reactive', 'Pearl Reactive', 'Solid Reactive']);
 });

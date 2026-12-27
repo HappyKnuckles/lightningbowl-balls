@@ -44,7 +44,7 @@ Every row keeps the untouched upstream object in `raw` for reference. Queries an
 
 ## Docs and types
 
-- **Swagger UI:** `GET /api/docs`
+- **Swagger UI:** `GET /api/docs` (`/` redirects there)
 - **OpenAPI 3.1 document:** `GET /api/openapi.json` (readable from any origin), also committed as [`openapi.json`](openapi.json)
 
 Everything comes from `lib/schemas.ts`: the handlers validate requests with those schemas, the TypeScript types are inferred from them, and `lib/openapi.ts` generates the document. A contract test checks every endpoint's real response against its documented schema, and another fails if the committed `openapi.json` is stale. Run `npm run openapi` after changing a schema.
@@ -130,6 +130,10 @@ Sorted by name (cores and coverstocks by brand, then name). Optional parameters:
 - `brand`: repeatable; cores and coverstocks only
 - `sort`: `brand_name` for brands; `core_name` / `coverstock_name` and `brand` for the others
 - `page` / `size`: a plain array is returned unless one of these is given
+
+### `GET /api/coverstock-types`
+
+The coverstock types of the balls in the catalog as an array of strings, sorted by name. Read from the balls, so a type that is new upstream shows up after the next sync.
 
 ### `GET /api/health`
 
